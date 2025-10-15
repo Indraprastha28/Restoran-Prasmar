@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restoran Prasmar - Makanan Lezat dengan Sentuhan AI</title>
+    <link rel="stylesheet" href="caffe.css">
+    <style>
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>🍽️ Restoran Prasmar</h1>
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Selamat Datang di Restoran Prasmar</h2>
+            <p>Nikmati hidangan lezat dengan rekomendasi AI personal!</p>
+            <button onclick="toggleChatbot()" style="padding: 10px 20px; background: #ff6b35; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px;">Coba AI Rekomendasi</button>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 style="text-align: center; color: #ff6b35;">Menu Kami</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://4.bp.blogspot.com/-ICsTm2-QHzo/V2qqP4237kI/AAAAAAAAJmA/bJFje_yxKDIv9eO3kk2kayMYYcDvQthWwCLcB/s1600/Cara%2BMembuat%2BAyam%2BBakar%2BBetutu%2BBali%2Bdan%2BResep.jpg" alt="Pizza">
+                <h3>Ayam bakar</h3>
+                <p>Rp 23.000 - Makanan berat dan lezat.</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://i0.wp.com/resepkoki.id/wp-content/uploads/2016/03/Resep-Otak-otak-goreng.jpg?fit=1820%2C1920&ssl=1" alt="Pasta">
+                <h3>Otak-otak goreng</h3>
+                <p>Rp 10.000 - Makanan ringan buat mengobrol.</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://statics.indozone.news/local/63870b9f761f5.jpg" alt="Salad">
+                <h3>Kentang goreng</h3>
+                <p>Rp 10.000 - Makanan ringan dan murah.</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://img.okezone.com/content/2015/08/07/298/1192480/resep-roti-bakar-keju-cokelat-jihjqm8Zyv.jpg" alt="Steak">
+                <h3>Rori bakar</h3>
+                <p>Rp 13.000 - Makanan penutup.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 style="text-align: center; color: #ff6b35;">Galeri Hidangan</h2>
+        <div class="gallery">
+            <img src="https://source.unsplash.com/random/400x300/?food1" alt="Hidangan 1">
+            <img src="https://source.unsplash.com/random/400x300/?food2" alt="Hidangan 2">
+            <img src="https://source.unsplash.com/random/400x300/?food3" alt="Hidangan 3">
+            <img src="https://source.unsplash.com/random/400x300/?dessert" alt="Dessert">
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Hubungi Kami</h2>
+        <table class="contact-table">
+            <thead>
+                <tr>
+                    <th>Informasi</th>
+                    <th>Detail</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>📍 Alamat</td>
+                    <td>Jl. Talas V No.153, Tanggeran Selatan</td>
+                </tr>
+                <tr>
+                    <td>📞 Telepon</td>
+                    <td><a href="tel:082112988475">082112988475</a></td>
+                </tr>
+                <tr>
+                    <td>✉️ Email</td>
+                    <td><a href="mailto:info@Kedaiprasnra4.com">info@Kedaiprasmra4.com</a></td>
+                </tr>
+                <tr>
+                    <td>🕒 Jam Operasional</td>
+                    <td>Senin - Minggu: 10:00 - 22:00 WIB</td>
+                </tr>
+                <tr>
+                    <td>🌐 Media Sosial</td>
+                    <td>
+                        <a href="https://instagram.com/Kedaiprasmar4" target="_blank">Instagram</a> | 
+                        <a href="https://facebook.com/Kedaiprasmra4" target="_blank">Facebook</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="contact-form">
+            <h3>Kirim Pesan ke Kami</h3>
+            <form onsubmit="submitForm(event)">
+                <input type="text" placeholder="Nama Anda" required>
+                <input type="email" placeholder="Email Anda" required>
+                <textarea rows="4" placeholder="Pesan Anda..." required></textarea>
+                <button type="submit">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Restoran Prasmar. Dibuat dengan ❤️ dan AI dari xAI.</p>
+    </footer>
+
+   <!-- Chatbot AI -->
+    <button id="chat-toggle" onclick="toggleChatbot()">💬</button>
+    <div id="chatbot">
+        <div id="chat-header">
+            <span>AI Rekomendasi Menu</span>
+            <button onclick="toggleChatbot()">×</button>
+        </div>
+        <div id="chat-messages">
+            <div class="message ai-message">Halo! Saya AI Prasmar. Apa preferensi Anda? (Vegetarian/Non-Veg, Pedas/Tidak)</div>
+        </div>
+        <div id="chat-input">
+            <input type="text" id="user-input" placeholder="Ketik pesan Anda...">
+            <button onclick="sendMessage()">Kirim</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript untuk Chatbot AI Sederhana
+        function toggleChatbot() {
+            const chatbot = document.getElementById('chatbot');
+            const toggle = document.getElementById('chat-toggle');
+            chatbot.style.display = chatbot.style.display === 'flex' ? 'none' : 'flex';
+            toggle.style.display = chatbot.style.display === 'flex' ? 'none' : 'block';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('user-input');
+            const messages = document.getElementById('chat-messages');
+            const userMsg = input.value.trim();
+            if (!userMsg) return;
+
+            // Tampilkan pesan user
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user-message';
+            userDiv.textContent = userMsg;
+            messages.appendChild(userDiv);
+
+            // Simulasi AI response (logika sederhana; ganti dengan API nyata)
+            setTimeout(() => {
+                let aiResponse = '';
+                if (userMsg.toLowerCase().includes('makanan berat')) {
+                    aiResponse = 'Rekomendasi Makanan Ayam bakar kami! Rp 23.000. Sangat Nikmat.';
+                } else if (userMsg.toLowerCase().includes('Makanan ringan')) {
+                    aiResponse = 'Untuk Makanan kentang goreng dan otak-otak goreng tambahan cabai. Rp 10.000. Mantap!';
+                } else if (userMsg.toLowerCase().includes('makanan penutup') || userMsg.toLowerCase().includes('daging')) {
+                    aiResponse = 'Pilihan Hidangan Penutup. Rp 13.000. Mantap!';
+                } else {
+                    aiResponse = 'Terima kasih! Menu favorit kami adalah Pizza Margherita. Apa lagi yang bisa saya bantu?';
+                }
+
+                const aiDiv = document.createElement('div');
+                aiDiv.className = 'message ai-message';
+                aiDiv.textContent = aiResponse;
+                messages.appendChild(aiDiv);
+                messages.scrollTop = messages.scrollHeight;
+            }, 1000);
+
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Enter key untuk kirim pesan
+        document.getElementById('user-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Smooth scroll untuk nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
